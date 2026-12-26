@@ -1,0 +1,79 @@
+name: Check Vivex
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test tests
+      - run: node --test scripts/postbuild.test.mjs
+      - run: bun run build
+
+  windows:
+    name: Windows build
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: node --test scripts/postbuild.test.mjs
+      - run: bun run build
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo +stable build --release --locked
+        working-directory: Code/src-tauri
+      - name: Build custom installer
+        shell: pwsh
+        run: |
+          Copy-Item src-tauri/target/release/vivex.exe Vivex.exe
+          $nsis = Join-Path ${env:ProgramFiles(x86)} 'NSIS/makensis.exe'
+          if (-not (Test-Path -LiteralPath $nsis)) {
+            choco install nsis --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'NSIS installation failed' }
+          }
+          Push-Location installer
+          try {
+            & $nsis Vivex-Setup.nsi
+            if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vivex-windows-candidate
+          path: |
+            Code/Vivex.exe
+            Code/installer/Vivex Setup.exe
+          if-no-files-found: error

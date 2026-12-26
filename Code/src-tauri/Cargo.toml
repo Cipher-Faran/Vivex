@@ -1,0 +1,30 @@
+[package]
+name = "vivex"
+version = "0.1.0"
+description = "Vivex - AI Viva Examiner"
+authors = ["Vivex"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls"] }
+regex = "1"
+base64 = "0.22"
+# Free Microsoft Edge neural voice (no API key): a small WebSocket client.
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+native-tls = "0.2"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt", "time", "net"] }
+tokio-tungstenite = { version = "0.30", features = ["native-tls"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

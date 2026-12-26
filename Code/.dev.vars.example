@@ -1,0 +1,4 @@
+# Optional local Worker secrets. Copy to .dev.vars and fill only what you need.
+# Never commit real credentials. You can also enter a personal key in the app.
+GEMINI_API_KEY=
+GROQ_API_KEY=

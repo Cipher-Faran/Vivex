@@ -1,0 +1,44 @@
+# Dependencies, build output and local tooling
+node_modules/
+dist/
+target/
+.wrangler/
+coverage/
+.cache/
+.tools/
+Code/src-tauri/gen/
+Code/desktop/web/
+Code/desktop/build/
+Code/desktop/out/
+Code/.sites.json
+
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.pfx
+*.p12
+.aws/
+.codex/
+.agents/
+
+# Generated installers are ignored; supplied distributions are kept below.
+*.exe
+*.msi
+*.zip
+!/Portable/Vivex.exe
+!/Portable/Vivex.zip
+!/Setup/Vivex Setup.exe
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
