@@ -166,3 +166,12 @@ More Q&A: [`docs/FAQ.md`](docs/FAQ.md).
 - **Version:** `0.1.0` / Release `v1.0.0` — see [`CHANGELOG.md`](CHANGELOG.md), [`docs/VERIFICATION.md`](docs/VERIFICATION.md), and [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - **Contributing:** Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before submitting a pull request.
 - **License:** [MIT License](LICENSE). Third-party dependencies and external AI/speech providers retain their own terms.
+
+---
+
+## More Open-Source Tools by Cipher-Faran
+
+- **[GapWhisper](https://github.com/Cipher-Faran/GapWhisper)** — Air-gapped acoustic data-transfer desktop utility (X25519 + AES-256-GCM over ultrasonic/audible sound)
+- **[ZyphClip](https://github.com/Cipher-Faran/ZyphClip)** — Lightweight Rust & Tauri desktop clipboard manager with privacy vault & tracking-link warnings
+- **[Vivex](https://github.com/Cipher-Faran/Vivex)** — Low-end-friendly university viva preparation studio with offline mode & dual-API question generation
+- **[TalonBar](https://github.com/Cipher-Faran/TalonBar)** — Fast, minimalist desktop utility & quick-action bar for low-resource Windows workflows
